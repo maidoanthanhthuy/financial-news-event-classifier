@@ -40,6 +40,29 @@ def set_api_key() -> None:
         load_dotenv()
 
 
+def login() -> bool:
+    """Password screen; True once the right password was entered."""
+    if st.session_state.get("authed"):
+        return True
+    try:
+        expected = st.secrets.get("APP_PASSWORD")
+    except Exception:  # no secrets.toml
+        expected = None
+    expected = expected or os.environ.get("APP_PASSWORD")
+    st.title("Phân loại tin tài chính VN30")
+    if not expected:
+        st.error("Ứng dụng chưa được cấu hình mật khẩu (APP_PASSWORD).")
+        return False
+    with st.form("login"):
+        given = st.text_input("Mật khẩu", type="password")
+        if st.form_submit_button("Vào"):
+            if given == expected:
+                st.session_state["authed"] = True
+                st.rerun()
+            st.error("Mật khẩu không đúng.")
+    return False
+
+
 @st.cache_data
 def load_data() -> tuple:
     """Sample news and the event study summary."""
@@ -49,6 +72,8 @@ def load_data() -> tuple:
 
 st.set_page_config(page_title="Phân loại tin tài chính VN30", page_icon="📰")
 set_api_key()
+if not login():
+    st.stop()
 samples, summary = load_data()
 st.session_state.setdefault("runs", 0)
 
