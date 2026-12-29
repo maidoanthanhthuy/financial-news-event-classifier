@@ -7,7 +7,7 @@ an LLM pipeline with a fine-tuned PhoBERT model. An event study then measures ho
 stock prices reacted to each event type, and a Streamlit app explains any news
 item in plain Vietnamese for beginner investors.
 
-**Live demo:** [Streamlit app](https://financial-news-event-classifier-jmrqhpn6woqpxcfssh4ifm.streamlit.app/)
+**Live demo:** [Streamlit app](https://financial-news-event-classifier-jmrqhpn6woqpxcfssh4ifm.streamlit.app/) (password protected, contact me for the password)
 
 <img src="docs/app_screenshot.png" alt="App screenshot" width="600">
 
